@@ -118,17 +118,17 @@ button { font: inherit; color: inherit; }
 .c-mark { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .c-mark .star { color: var(--gold); font-size: .9rem; letter-spacing: 0; }
 .c-cl { width: 1.25rem; height: 1.25rem; opacity: .75; }
-.c-mid { display: flex; align-items: center; gap: .8rem; margin-top: 6%; }
+.c-mid { display: flex; align-items: center; gap: .8rem; margin-top: 4%; }
 .c-chip { width: 2.6rem; aspect-ratio: 4 / 3; border-radius: 6px; background: linear-gradient(135deg, #f7e9bc, #cfae5f 50%, #f1dd9c); box-shadow: inset 0 0 0 1px rgba(110,80,20,.35), 0 1px 2px rgba(0,0,0,.25); position: relative; flex: none; }
 .c-chip::before { content: ""; position: absolute; inset: 22% 30%; border: 1px solid rgba(110,80,20,.35); border-radius: 3px; }
 .c-no { font-size: 1.05rem; font-weight: 600; letter-spacing: .14em; opacity: .92; }
-.c-bot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: .6rem; }
+.c-bot { margin-top: .45rem; display: flex; justify-content: space-between; align-items: flex-end; gap: .6rem; }
 .c-name { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.05; letter-spacing: -.01em; }
-.c-sub { display: inline-flex; align-items: center; gap: .3rem; margin-top: .4rem; padding: .24rem .6rem; border-radius: 999px; background: rgba(5,10,30,.6); border: 1px solid rgba(255,255,255,.25); font-size: .8rem; font-weight: 700; text-shadow: none; white-space: nowrap; }
+.c-sub { display: inline-flex; align-items: center; gap: .3rem; margin-top: .4rem; margin-left: calc(-.6rem - 1px); padding: .24rem .6rem; border-radius: 999px; background: rgba(5,10,30,.6); border: 1px solid rgba(255,255,255,.25); font-size: .8rem; font-weight: 700; text-shadow: none; white-space: nowrap; }
 .c-sub b { color: var(--gold); font-weight: 800; }
 .c-sub.soon { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .c-sub.soon b { color: var(--ink); }
-.c-val { text-align: right; margin-left: auto; }
+.c-val { text-align: right; margin-left: auto; padding: .3rem .55rem; border-radius: 12px; background: rgba(5,10,30,.45); text-shadow: none; }
 .c-val b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1; }
 .c-val small { font-size: .7rem; opacity: .85; }
 .c-paid { position: absolute; top: 6%; right: 7%; padding: .25rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 800; letter-spacing: .08em; background: var(--ok); color: #06301c; text-shadow: none; }
@@ -190,6 +190,21 @@ button { font: inherit; color: inherit; }
 .grand { display: flex; justify-content: space-between; align-items: baseline; padding-top: .4rem; font-size: .85rem; color: var(--fg-2); }
 .grand b { font-family: var(--font-display); color: var(--fg); font-size: 1.1rem; }
 .sync { font-size: .7rem; color: var(--fg-3); text-align: center; }
+.tot { gap: .5rem; }
+.tot .lbl { font-size: .8rem; color: var(--fg-2); }
+.tot-v { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1; letter-spacing: -.02em; }
+.tbar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+.tbar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--sea-2), var(--ok)); }
+.tot-row { display: flex; justify-content: space-between; gap: .5rem; font-size: .84rem; color: var(--fg-2); }
+.tot-row b { color: var(--fg); font-weight: 800; }
+.tot-row b.okc { color: var(--ok); }
+.pp { display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.pp:last-child { border-bottom: 0; }
+.pp .n { font-weight: 800; font-size: .95rem; }
+.pp .v { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; text-align: right; }
+.pp .s { grid-column: 1 / -1; font-size: .76rem; color: var(--fg-3); }
+.rows.simple .row { grid-template-columns: 1fr auto 5.4rem; }
+.rows.simple .row .t small.open { color: var(--fg-3); }
 
 /* Lembretes */
 .rem p { margin: 0; color: var(--fg-2); font-size: .9rem; }
@@ -246,8 +261,14 @@ button { font: inherit; color: inherit; }
   </div>
 
   <div class="view" id="v-resumo" hidden>
-    <section class="card glass"><h3>Todos os meses</h3><ul class="rows" id="rows"></ul></section>
-    <section class="card glass"><h3>As compras</h3><div id="buys"></div><div class="grand"><span>Total nos cartões</span><b class="num" id="grand">R$ 22.583,47</b></div></section>
+    <section class="card glass tot">
+      <div class="lbl">Total da viagem</div>
+      <div class="tot-v num" id="r-total">R$ 22.583,47</div>
+      <div class="tbar"><i id="r-bar"></i></div>
+      <div class="tot-row num"><span>Pago <b class="okc" id="r-paid">R$ 0,00</b></span><span id="r-pct">0% pago</span><span>Falta <b id="r-open">R$ 22.583,47</b></span></div>
+    </section>
+    <section class="card glass"><h3>Por pessoa</h3><div id="people"></div></section>
+    <section class="card glass"><h3>Mês a mês</h3><ul class="rows simple" id="rows"></ul></section>
     <div class="sync" id="sync">Marcações salvas neste aparelho</div>
   </div>
 
@@ -334,7 +355,13 @@ button { font: inherit; color: inherit; }
     const i = months.findIndex(mo => mo.k === k);
     return i >= 0 ? i : months.length - 1;
   }
-  let sel = monthForToday();
+  // Lembra o mês e o cartão virado se a página recarregar sozinha (por 30 minutos)
+  const UI = 'parcelas-disney-tela';
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(UI) || 'null'); } catch (e) {}
+  const fresh = !!(saved && Date.now() - saved.t < 30 * 60 * 1000);
+  let sel = fresh && months[saved.sel] ? saved.sel : monthForToday();
+  function saveUI() { try { sessionStorage.setItem(UI, JSON.stringify({ sel, flip: flippedId, t: Date.now() })); } catch (e) {} }
   let order = [];
   let flippedId = null;
 
@@ -430,6 +457,9 @@ void main(){
     '<g fill="#ffd479"><polygon points="60,-6 60,-14 68,-10"/></g></svg>';
   const BOAT = '<svg viewBox="0 0 60 50" aria-hidden="true"><polygon points="30,2 30,36 8,36" fill="#ffffff"/><polygon points="33,8 33,36 50,36" fill="#ffd479"/><rect x="29.5" y="2" width="2" height="36" fill="#cfd6e6"/><path d="M4 38h52l-8 10H12z" fill="#e45b5b"/></svg>';
 
+  const ORCA = '<svg viewBox="0 -6 100 52" aria-hidden="true"><path d="M44 12 L50 -5 L58 13 Z" fill="#0d1020"/><path d="M4 26 C10 14, 40 8, 66 14 C78 17, 86 22, 90 24 L100 15 L97 27 L100 39 L89 30 C80 34, 60 40, 36 40 C18 40, 6 34, 4 26 Z" fill="#0d1020"/><path d="M8 30 C18 38, 40 40, 60 36 C44 33, 24 32, 8 30 Z" fill="#f4f6fb"/><ellipse cx="20" cy="21" rx="6.5" ry="2.6" transform="rotate(-12 20 21)" fill="#f4f6fb"/><ellipse cx="62" cy="15.5" rx="8" ry="2.4" fill="#8f98ad"/><path d="M30 35 L24 46 L37 38 Z" fill="#0d1020"/></svg>';
+  const SEAL = '<svg viewBox="0 0 60 40" aria-hidden="true"><ellipse cx="34" cy="27" rx="22" ry="10" fill="#8d99ad"/><ellipse cx="36" cy="31" rx="16" ry="5" fill="#b4bfd0"/><path d="M54 26 L60 20 L59 31 Z" fill="#7a869b"/><path d="M28 33 L22 40 L33 36 Z" fill="#7a869b"/><circle cx="15" cy="18" r="10" fill="#8d99ad"/><circle cx="11" cy="15" r="1.7" fill="#10131f"/><circle cx="18" cy="15" r="1.7" fill="#10131f"/><ellipse cx="14.5" cy="20" rx="2.2" ry="1.5" fill="#10131f"/><path d="M10 21 L2 19 M10 22.5 L2 23.5 M19 21 L27 19 M19 22.5 L27 23.5" stroke="#e9edf5" stroke-width=".7"/></svg>';
+
   class Slab {
     constructor(face, holder, p) {
       this.face = face; this.holder = holder; this.cv = face.querySelector('canvas'); this.p = p;
@@ -437,6 +467,7 @@ void main(){
       this.aim = { x: 0, y: 0, on: false }; this.slope = 0; this.sv = 0; this.rips = []; this.time = Math.random() * 10; this.bub = 0; this.wave = 1.1;
       this.flip = 0; this.flipV = 0; this.flipT = 0;
       this.castle = face.querySelector('.f-castle'); this.boat = face.querySelector('.f-boat');
+      this.orca = face.querySelector('.f-orca'); this.seal = face.querySelector('.f-seal');
       const gl = this.cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
       this.gl = gl; if (gl) this.init();
       if (!this.gl) face.style.background = 'linear-gradient(160deg, rgb(' + p.a.map(v => Math.round(v * 255)) + '), rgb(' + p.b.map(v => Math.round(v * 255)) + '))';
@@ -469,6 +500,10 @@ void main(){
       this.bw = Math.round(W * .1); this.bh = Math.round(this.bw * 50 / 60);
       this.castle.style.width = this.cw + 'px'; this.castle.style.height = this.ch + 'px';
       this.boat.style.width = this.bw + 'px'; this.boat.style.height = this.bh + 'px';
+      this.ow = Math.round(W * .25); this.oh = Math.round(this.ow * 52 / 100);
+      this.sw = Math.round(W * .13); this.sh = Math.round(this.sw * 40 / 60);
+      this.orca.style.width = this.ow + 'px'; this.orca.style.height = this.oh + 'px';
+      this.seal.style.width = this.sw + 'px'; this.seal.style.height = this.sh + 'px';
     }
     setLevel(v, quiet) {
       if (quiet) { this.target = v; this.lvl = v; return; }
@@ -507,7 +542,16 @@ void main(){
       this.bub = Math.max(0, this.bub - dt);
       this.rips.forEach(r => r.age += dt); this.rips = this.rips.filter(r => r.age < 2);
       this.holder.style.transform = 'perspective(1100px) rotateX(' + (-this.tilt.y * 9).toFixed(2) + 'deg) rotateY(' + (this.tilt.x * 12 + this.flip).toFixed(2) + 'deg)';
-      if (this.W) { this.place(this.castle, .82, this.cw, this.ch, .1); this.place(this.boat, .64, this.bw, this.bh, .2); }
+      if (this.W) {
+        this.place(this.castle, .82, this.cw, this.ch, .1); this.place(this.boat, .64, this.bw, this.bh, .2);
+        this.place(this.seal, .42, this.sw, this.sh, .45);
+        // orca nada de um lado pro outro dentro do mar; com pouca água ela aparece na superfície
+        const t = this.time * .22, ox = this.W * (.5 + .36 * Math.sin(t)), dir = Math.cos(t) > 0 ? -1 : 1;
+        const sy = this.surf(ox), room = this.H - sy;
+        let oy = room > this.oh * 1.3 ? sy + (room - this.oh) * .5 + 3 * Math.sin(this.time * 1.3) : sy - this.oh * .4;
+        oy = Math.min(oy, this.H - this.oh * .55);
+        this.orca.style.transform = 'translate(' + (ox - this.ow / 2).toFixed(1) + 'px,' + oy.toFixed(1) + 'px) scaleX(' + dir + ') rotate(' + (Math.sin(this.time * 1.1) * 4).toFixed(2) + 'deg)';
+      }
     }
     draw() {
       const gl = this.gl; if (!gl || !this.W) return; const u = this.u;
@@ -531,7 +575,7 @@ void main(){
     const slot = el('div', 'slot'); slot.setAttribute('role', 'radio'); slot.tabIndex = -1;
     const c3d = el('div', 'c3d');
     const front = el('div', 'face front');
-    front.innerHTML = '<canvas aria-hidden="true"></canvas><span class="float f-castle">' + CASTLE + '</span><span class="float f-boat">' + BOAT + '</span>' +
+    front.innerHTML = '<canvas aria-hidden="true"></canvas><span class="float f-orca">' + ORCA + '</span><span class="float f-seal">' + SEAL + '</span><span class="float f-castle">' + CASTLE + '</span><span class="float f-boat">' + BOAT + '</span>' +
       '<div class="cui"><div class="c-top"><span class="c-mark"><span class="star">✦</span><span class="c-who"></span></span>' + CL + '</div><div class="c-mid"><span class="c-chip"></span><span class="c-no num"></span><div class="c-val num"><b></b><small></small></div></div><div class="c-bot"><div><div class="c-name"></div><div class="c-sub num"></div></div></div><span class="c-paid" hidden>✓ PAGA</span></div>';
     front.querySelector('.c-who').textContent = PEOPLE[p.who];
     front.querySelector('.c-name').textContent = p.name;
@@ -553,7 +597,7 @@ void main(){
   }
   // Virar o cartão: animação 2D (encolhe e abre) e o verso é uma camada plana, sem 3D, pra o toque funcionar no iPhone
   function setFlip(id) {
-    const prev = flippedId; flippedId = id;
+    const prev = flippedId; flippedId = id; saveUI();
     for (const k in cards) {
       const c = cards[k], on = k === id, was = k === prev;
       c.slab.frozen = on;
@@ -705,36 +749,36 @@ void main(){
   }
 
   function renderResumo() {
-    const ul = $('rows'); ul.textContent = '';
-    const max = Math.max(BUDGET, ...months.map(mo => sum(mo.items)));
-    months.forEach((mo, idx) => {
-      const li = el('li'); const b = el('button', 'row'); b.type = 'button';
-      const total = sum(mo.items), all = mo.items.every(it => paid[it.key]);
-      const bar = el('div', 'bar');
-      const a = el('i', 'renan'); a.style.width = sum(mo.items, 'renan') / max * 100 + '%';
-      const s = el('i', 'suelen'); s.style.width = sum(mo.items, 'suelen') / max * 100 + '%';
-      bar.append(a, s);
-      const t = el('div', 't num', brl(total));
-      t.append(el('small', all ? 'done' : '', all ? '✓ pago' : 'sobra ' + brl(BUDGET - total)));
-      b.append(el('div', 'm', mShort(mo.y, mo.m) + ' ' + String(mo.y).slice(2)), bar, t);
-      b.addEventListener('click', () => { sel = idx; setFlip(null); resetOrder(); showTab('mes'); renderAll(false); });
-      li.append(b); ul.append(li);
-    });
-    const box = $('buys'); box.textContent = '';
-    for (const p of PURCHASES) {
-      const its = inst.filter(it => it.p === p), np = paidCount(p), last = its[its.length - 1];
-      const row = el('div', 'buy');
-      const mid = el('div');
-      mid.append(el('div', 'n', p.name), el('div', 's num', PEOPLE[p.who] + ' · ' + p.n + '× ' + brl(p.value) + ' · dia ' + p.dueDay + ' · até ' + mShort(last.y, last.m).toLowerCase() + '/' + String(last.y).slice(2)));
-      const r = el('div', 'r num'); r.append(el('b', '', np + '/' + p.n), 'falta ' + brl(Math.max(0, p.total - np * p.value)));
-      const pr = el('div', 'prog'); const pi = el('i'); pi.style.width = np / p.n * 100 + '%'; pr.append(pi);
-      row.append(mid, r, pr); box.append(row);
+    const total = PURCHASES.reduce((t, p) => t + p.total, 0);
+    const paidV = inst.filter(it => paid[it.key]).reduce((t, it) => t + it.p.value, 0);
+    const pct = Math.min(100, Math.round(paidV / total * 100));
+    $('r-total').textContent = brl(total);
+    $('r-paid').textContent = brl(paidV);
+    $('r-open').textContent = brl(Math.max(0, total - paidV));
+    $('r-pct').textContent = pct + '% pago';
+    $('r-bar').style.width = pct + '%';
+    const pb = $('people'); pb.textContent = '';
+    for (const who of ['renan', 'suelen']) {
+      const ps = PURCHASES.filter(p => p.who === who), t = ps.reduce((x, p) => x + p.total, 0);
+      const pv = inst.filter(it => it.p.who === who && paid[it.key]).reduce((x, it) => x + it.p.value, 0);
+      const row = el('div', 'pp');
+      const n = el('span', 'n'); n.append(el('span', 'dot ' + who), PEOPLE[who]);
+      row.append(n, el('span', 'v num', brl(t)), el('span', 's num', 'Pago ' + brl(pv) + ' · falta ' + brl(Math.max(0, t - pv))));
+      pb.append(row);
     }
-    $('grand').textContent = brl(PURCHASES.reduce((s, p) => s + p.total, 0));
+    const ul = $('rows'); ul.textContent = '';
+    months.forEach((mo, idx) => {
+      const li = el('li'); const btn = el('button', 'row'); btn.type = 'button';
+      const np = mo.items.filter(it => paid[it.key]).length, all = np === mo.items.length;
+      const st = el('div', 't'); st.append(el('small', all ? '' : 'open', all ? '✓ pago' : np ? np + '/' + mo.items.length + ' pagas' : 'em aberto'));
+      btn.append(el('div', 'm', cap(mName(mo.y, mo.m)) + ' ' + String(mo.y).slice(2)), el('div', 't num', brl(sum(mo.items))), st);
+      btn.addEventListener('click', () => { sel = idx; setFlip(null); resetOrder(); showTab('mes'); renderAll(false); });
+      li.append(btn); ul.append(li);
+    });
   }
 
   function renderLevels(quiet) { for (const id in cards) cards[id].slab.setLevel(paidCount(cards[id].p) / cards[id].p.n, quiet); }
-  function renderAll(quiet) { renderMonths(); renderSum(); layoutStack(); renderPayAll(); renderResumo(); renderLevels(quiet); }
+  function renderAll(quiet) { renderMonths(); renderSum(); layoutStack(); renderPayAll(); renderResumo(); renderLevels(quiet); saveUI(); }
 
   /* ---------------- Abas ---------------- */
   const TABS = { mes: ['t-mes', 'v-mes'], resumo: ['t-resumo', 'v-resumo'], lem: ['t-lem', 'v-lem'] };
@@ -764,6 +808,10 @@ void main(){
   resetOrder();
   setFlip(null);
   renderAll(true);
+  if (fresh && saved.flip && cards[saved.flip] && curItem(cards[saved.flip].p)) {
+    order = [saved.flip, ...order.filter(x => x !== saved.flip)];
+    layoutStack(); setFlip(saved.flip);
+  }
   window.addEventListener('resize', () => { layoutStack(); sizeFx(); });
 
   let last = performance.now();
