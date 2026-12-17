@@ -304,6 +304,8 @@ button { font: inherit; color: inherit; }
   const PURCHASES = [
     { id: 'jt9', who: 'renan', name: 'Just Travel', total: 4890.94, n: 9, value: 543.44, dueDay: 10, a: [0.11, 0.16, 0.32], b: [0.02, 0.04, 0.12], w: [0.95, 0.8, 0.5] },
     { id: 'jted', who: 'renan', name: 'JT Educ', total: 3202.97, n: 10, value: 320.36, dueDay: 16, a: [0.34, 0.38, 0.46], b: [0.09, 0.11, 0.16], w: [0.6, 0.85, 1.0] },
+    // Parcela nova no mesmo cartão do dia 10: a partir de janeiro, 543,44 + 56,42 = 599,86 por mês
+    { id: 'extra', who: 'renan', name: 'Parcela extra', total: 564.20, n: 10, value: 56.42, dueDay: 10, start: { y: 2027, m: 0 }, a: [0.05, 0.27, 0.3], b: [0.01, 0.07, 0.1], w: [0.55, 0.95, 0.8] },
     { id: 'pacote', who: 'suelen', name: 'Pacote Disney', total: 14489.56, n: 10, value: 1448.96, dueDay: 30, a: [0.62, 0.44, 0.46], b: [0.22, 0.12, 0.17], w: [1.0, 0.8, 0.85] },
   ];
 
@@ -321,7 +323,8 @@ button { font: inherit; color: inherit; }
   // Parcelas e meses
   const inst = [];
   for (const p of PURCHASES) for (let i = 0; i < p.n; i++) {
-    const y = START.y + Math.floor((START.m + i) / 12), m = (START.m + i) % 12;
+    const S0 = p.start || START;
+    const y = S0.y + Math.floor((S0.m + i) / 12), m = (S0.m + i) % 12;
     const date = new Date(y, m, Math.min(p.dueDay, new Date(y, m + 1, 0).getDate()));
     inst.push({ key: p.id + '-' + (i + 1), p, i: i + 1, date, y, m });
   }
@@ -634,8 +637,8 @@ void main(){
   }
 
   function layoutStack() {
-    const W = Math.min(stack.clientWidth || 340, 380), H = Math.round(W / 1.586), P = Math.round(H * .19), R = Math.round(W * .055);
     const vis = order.filter(id => curItem(cards[id].p));
+    const W = Math.min(stack.clientWidth || 340, 380), H = Math.round(W / 1.586), P = Math.round(H * (vis.length > 3 ? .15 : .19)), R = Math.round(W * .055);
     stack.style.height = (H + P * Math.max(0, vis.length - 1) + 4) + 'px';
     for (const id in cards) {
       const c = cards[id], it = curItem(c.p), i = vis.indexOf(id);
