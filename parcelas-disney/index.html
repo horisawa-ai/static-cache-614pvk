@@ -190,6 +190,22 @@ button { font: inherit; color: inherit; }
 .pl-foot b { color: var(--fg); font-weight: 800; }
 .pl-foot #m-paid, .pl-foot b.okc { color: var(--ok); }
 .pl-foot b.bad { color: var(--bad); }
+/* Separado por pessoa */
+.who2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .6rem; }
+.wt { border-radius: 20px; padding: .8rem .9rem; display: grid; gap: .15rem; }
+.wt .wn { display: flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 800; letter-spacing: .02em; }
+.wt.renan .wn { color: var(--renan); }
+.wt.suelen .wn { color: var(--suelen); }
+.wt .wv { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.3rem, 6vw, 1.7rem); line-height: 1.1; }
+.wt .ws { font-size: .74rem; color: var(--fg-2); }
+.wt .ws b { color: var(--fg); font-weight: 800; }
+.wt .ws b.okc { color: var(--ok); }
+.grp { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .35rem .2rem .1rem; font-size: .82rem; font-weight: 800; }
+.grp + li, .prows li + .grp { margin-top: 0; }
+.prows li.grp:not(:first-child) { margin-top: .5rem; }
+.grp.renan span:first-child { color: var(--renan); }
+.grp.suelen span:first-child { color: var(--suelen); }
+.grp .gv { color: var(--fg); }
 .undo { justify-self: center; border: 0; background: none; color: var(--fg-3); font-size: .76rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: .2rem .5rem; }
 .hint { font-size: .72rem; color: var(--fg-3); text-align: center; }
 
@@ -270,11 +286,12 @@ button { font: inherit; color: inherit; }
           <div class="c-top"><span class="c-mark"><span class="star">✦</span>Renan &amp; Suelen</span></div>
           <div class="c-mid"><span class="c-chip"></span><span class="c-no num" id="mc-month">JANEIRO 2027</span></div>
           <div class="mc-total num" id="mc-total">R$ 2.369,18</div>
-          <div class="mc-split num"><span><span class="dot renan"></span>Renan <b id="mc-r">R$ 920,22</b></span><span><span class="dot suelen"></span>Suelen <b id="mc-s">R$ 1.448,96</b></span></div>
           <span class="c-paid" id="mc-paid" hidden>✓ MÊS PAGO</span>
         </div>
       </div>
     </div>
+
+    <div class="who2 num" id="who2"></div>
 
     <section class="plist glass">
       <div class="pl-h"><h2 id="m-name">Parcelas de janeiro</h2><span id="m-count">0 de 4 pagas</span></div>
@@ -687,8 +704,6 @@ void main(){
     const done = items.filter(it => paid[it.key]), ps = sum(done);
     $('mc-month').textContent = mName(mo.y, mo.m).toUpperCase() + ' ' + mo.y;
     $('mc-total').textContent = brl(total);
-    $('mc-r').textContent = brl(r);
-    $('mc-s').textContent = brl(sv);
     $('mc-paid').hidden = done.length !== items.length;
     $('m-name').textContent = 'Parcelas de ' + mName(mo.y, mo.m);
     $('m-count').textContent = done.length + ' de ' + items.length + ' pagas';
@@ -696,19 +711,39 @@ void main(){
     $('m-open').textContent = brl(total - ps);
     $('m-left-l').textContent = left < 0 ? 'Falta pra fechar' : 'Sobra dos R$ 2.600';
     const lv = $('m-left'); lv.textContent = brl(Math.abs(left)); lv.className = 'num ' + (left < 0 ? 'bad' : 'okc');
+    // Quanto é de cada um, em destaque
+    const w2 = $('who2'); w2.textContent = '';
+    for (const who of ['renan', 'suelen']) {
+      const mine = items.filter(it => it.p.who === who), t = sum(mine), pv = sum(mine.filter(it => paid[it.key]));
+      const box = el('div', 'wt glass ' + who), wn = el('div', 'wn');
+      wn.append(el('span', 'dot ' + who), PEOPLE[who]);
+      const ws = el('div', 'ws');
+      if (!mine.length) ws.textContent = 'Nada neste mês';
+      else if (pv >= t) { ws.append(el('b', 'okc', '✓ tudo pago')); }
+      else { ws.append('Falta ', el('b', '', brl(t - pv))); if (pv) ws.append(' · pago ' + brl(pv)); }
+      box.append(wn, el('div', 'wv', brl(t)), ws);
+      w2.append(box);
+    }
+    // Parcelas separadas por pessoa
     const ul = $('plist'); ul.textContent = '';
-    for (const it of items) {
-      const isP = !!paid[it.key], dd = Math.round((it.date - today) / 86400000);
-      const li = el('li'), b = el('button', 'prow'); b.type = 'button';
-      b.setAttribute('aria-pressed', isP ? 'true' : 'false');
-      b.setAttribute('aria-label', it.p.name + ' de ' + PEOPLE[it.p.who] + ', ' + brl(it.p.value) + (isP ? ', paga' : ', marcar como paga'));
-      const mid = el('span', 'pt'), pn = el('span', 'pn'), sub = el('span', 'ps num');
-      pn.append(el('span', 'dot ' + it.p.who), it.p.name);
-      sub.append(PEOPLE[it.p.who] + ' · ', el('span', !isP && dd >= 0 && dd <= 7 ? 'soon' : '', 'vence ' + pad(it.date.getDate()) + '/' + pad(it.date.getMonth() + 1)), ' · ' + it.i + '/' + it.p.n);
-      mid.append(pn, sub);
-      b.append(el('span', 'k', '✓'), mid, el('span', 'pv num', brl(it.p.value)));
-      b.addEventListener('click', () => toggle(it.key));
-      li.append(b); ul.append(li);
+    for (const who of ['renan', 'suelen']) {
+      const mine = items.filter(it => it.p.who === who);
+      if (!mine.length) continue;
+      const g = el('li', 'grp ' + who);
+      g.append(el('span', '', (who === 'renan' ? 'Do ' : 'Da ') + PEOPLE[who]), el('span', 'gv', brl(sum(mine))));
+      ul.append(g);
+      for (const it of mine) {
+        const isP = !!paid[it.key], dd = Math.round((it.date - today) / 86400000);
+        const li = el('li'), b = el('button', 'prow'); b.type = 'button';
+        b.setAttribute('aria-pressed', isP ? 'true' : 'false');
+        b.setAttribute('aria-label', it.p.name + ' de ' + PEOPLE[it.p.who] + ', ' + brl(it.p.value) + (isP ? ', paga' : ', marcar como paga'));
+        const mid = el('span', 'pt'), pn = el('span', 'pn', it.p.name), sub = el('span', 'ps num');
+        sub.append(el('span', !isP && dd >= 0 && dd <= 7 ? 'soon' : '', 'vence ' + pad(it.date.getDate()) + '/' + pad(it.date.getMonth() + 1)), ' · parcela ' + it.i + '/' + it.p.n);
+        mid.append(pn, sub);
+        b.append(el('span', 'k', '✓'), mid, el('span', 'pv num', brl(it.p.value)));
+        b.addEventListener('click', () => toggle(it.key));
+        li.append(b); ul.append(li);
+      }
     }
   }
 
