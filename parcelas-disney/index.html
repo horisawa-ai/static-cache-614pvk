@@ -356,12 +356,12 @@ button { font: inherit; color: inherit; }
   const PEOPLE = { renan: 'Renan', suelen: 'Suelen' };
   // Cor do cartão (a = topo, b = fundo) e um toque de cor na água (w)
   const PURCHASES = [
-    { id: 'jt9', who: 'renan', card: 'Nubank', name: 'Just Travel', total: 4890.94, n: 9, value: 543.44, dueDay: 10, a: [0.11, 0.16, 0.32], b: [0.02, 0.04, 0.12], w: [0.95, 0.8, 0.5] },
+    { id: 'jt9', who: 'renan', card: 'Nubank', name: 'Just Travel', total: 4890.94, n: 9, value: 543.44, vals: [543.44, 543.53, 543.53, 543.53, 543.53, 543.53, 543.53, 543.53, 543.53], dueDay: 10, a: [0.11, 0.16, 0.32], b: [0.02, 0.04, 0.12], w: [0.95, 0.8, 0.5] },
     { id: 'jted', who: 'renan', card: 'Infinity Pay', name: 'JT Educ', total: 3202.97, n: 10, value: 320.36, dueDay: 16, a: [0.34, 0.38, 0.46], b: [0.09, 0.11, 0.16], w: [0.6, 0.85, 1.0] },
-    // Parcela nova no mesmo cartão do dia 10: a partir de janeiro, 543,44 + 56,42 = 599,86 por mês
-    { id: 'extra', who: 'renan', card: 'Nubank', name: 'Consultoria do parque', total: 564.20, n: 10, value: 56.42, dueDay: 10, start: { y: 2027, m: 0 }, a: [0.05, 0.27, 0.3], b: [0.01, 0.07, 0.1], w: [0.55, 0.95, 0.8] },
-    // Compra nova no cartão do dia 10: 12x de 51,19 a partir de janeiro/2027
-    { id: 'p12', who: 'renan', card: 'Nubank', name: 'Parcela 12x', total: 614.28, n: 12, value: 51.19, dueDay: 10, start: { y: 2027, m: 0 }, a: [0.1, 0.2, 0.36], b: [0.02, 0.05, 0.14], w: [0.7, 0.85, 1.0] },
+    // Transferência do carro (habilitação): 10x de 56,42, jan a out/2027, Nubank
+    { id: 'extra', who: 'renan', card: 'Nubank', name: 'Transferência do carro', total: 564.20, n: 10, value: 56.42, dueDay: 10, start: { y: 2027, m: 0 }, a: [0.05, 0.27, 0.3], b: [0.01, 0.07, 0.1], w: [0.55, 0.95, 0.8] },
+    // Consultoria do parque: 12x de 51,18, jan a dez/2027, Nubank
+    { id: 'p12', who: 'renan', card: 'Nubank', name: 'Consultoria do parque', total: 614.16, n: 12, value: 51.18, dueDay: 10, start: { y: 2027, m: 0 }, a: [0.1, 0.2, 0.36], b: [0.02, 0.05, 0.14], w: [0.7, 0.85, 1.0] },
     { id: 'pacote', who: 'suelen', name: 'Pacote Disney', total: 14489.56, n: 10, value: 1448.96, dueDay: 30, a: [0.62, 0.44, 0.46], b: [0.22, 0.12, 0.17], w: [1.0, 0.8, 0.85] },
   ];
 
@@ -382,8 +382,9 @@ button { font: inherit; color: inherit; }
     const S0 = p.start || START;
     const y = S0.y + Math.floor((S0.m + i) / 12), m = (S0.m + i) % 12;
     const date = new Date(y, m, Math.min(p.dueDay, new Date(y, m + 1, 0).getDate()));
-    inst.push({ key: p.id + '-' + (i + 1), p, i: i + 1, date, y, m });
+    inst.push({ key: p.id + '-' + (i + 1), p, i: i + 1, date, y, m, v: p.vals ? p.vals[i] : p.value });
   }
+  for (const p of PURCHASES) p.total = Math.round(inst.filter(it => it.p === p).reduce((t, it) => t + it.v, 0) * 100) / 100;
   const months = [];
   for (const it of inst) {
     const k = it.y * 12 + it.m;
@@ -395,7 +396,7 @@ button { font: inherit; color: inherit; }
   months.forEach(mo => mo.items.sort((a, b) => a.date - b.date));
   // Dezembro/2026 já foi pago: some da lista e conta como pago
   while (months.length && months[0].k < FIRST_K) months.shift();
-  const sum = (items, who) => items.filter(it => !who || it.p.who === who).reduce((s, it) => s + it.p.value, 0);
+  const sum = (items, who) => items.filter(it => !who || it.p.who === who).reduce((s, it) => s + it.v, 0);
 
   // Estado "pago"
   const LS = 'parcelas-disney-pagas';
@@ -752,12 +753,12 @@ void main(){
         const isP = !!paid[it.key], dd = Math.round((it.date - today) / 86400000);
         const li = el('li'), b = el('button', 'prow'); b.type = 'button';
         b.setAttribute('aria-pressed', isP ? 'true' : 'false');
-        b.setAttribute('aria-label', it.p.name + ' de ' + PEOPLE[it.p.who] + ', ' + brl(it.p.value) + (isP ? ', paga' : ', marcar como paga'));
+        b.setAttribute('aria-label', it.p.name + ' de ' + PEOPLE[it.p.who] + ', ' + brl(it.v) + (isP ? ', paga' : ', marcar como paga'));
         const mid = el('span', 'pt'), pn = el('span', 'pn', it.p.name), sub = el('span', 'ps num');
         if (it.p.card) sub.append(it.p.card + ' · ');
         sub.append(el('span', !isP && dd >= 0 && dd <= 7 ? 'soon' : '', 'vence ' + pad(it.date.getDate()) + '/' + pad(it.date.getMonth() + 1)), ' · ' + it.i + '/' + it.p.n);
         mid.append(pn, sub);
-        b.append(el('span', 'k', '✓'), mid, el('span', 'pv num', brl(it.p.value)));
+        b.append(el('span', 'k', '✓'), mid, el('span', 'pv num', brl(it.v)));
         b.addEventListener('click', () => toggle(it.key));
         li.append(b); ul.append(li);
       }
@@ -766,7 +767,7 @@ void main(){
 
   function renderResumo() {
     const total = PURCHASES.reduce((t, p) => t + p.total, 0);
-    const paidV = inst.filter(it => paid[it.key]).reduce((t, it) => t + it.p.value, 0);
+    const paidV = inst.filter(it => paid[it.key]).reduce((t, it) => t + it.v, 0);
     const pct = Math.min(100, Math.round(paidV / total * 100));
     $('r-total').textContent = brl(total);
     $('r-paid').textContent = brl(paidV);
@@ -776,7 +777,7 @@ void main(){
     const pb = $('people'); pb.textContent = '';
     for (const who of ['renan', 'suelen']) {
       const ps = PURCHASES.filter(p => p.who === who), t = ps.reduce((x, p) => x + p.total, 0);
-      const pv = inst.filter(it => it.p.who === who && paid[it.key]).reduce((x, it) => x + it.p.value, 0);
+      const pv = inst.filter(it => it.p.who === who && paid[it.key]).reduce((x, it) => x + it.v, 0);
       const row = el('div', 'pp');
       const n = el('span', 'n'); n.append(el('span', 'dot ' + who), PEOPLE[who]);
       row.append(n, el('span', 'v num', brl(t)), el('span', 's num', 'Pago ' + brl(pv) + ' · falta ' + brl(Math.max(0, t - pv))));

@@ -3,23 +3,23 @@ VERSION:2.0
 PRODID:-//Parcelas da Viagem//PT-BR
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Parcelas Disney · Renan (consultoria)
+X-WR-CALNAME:Parcelas Disney · Renan (carro)
 BEGIN:VEVENT
 UID:extra-1@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270110T090000
 DTEND:20270110T093000
-SUMMARY:💳 Consultoria do parque 1/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 1/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 1 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 1/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 1/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 1/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 1/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -27,17 +27,17 @@ UID:extra-2@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270210T090000
 DTEND:20270210T093000
-SUMMARY:💳 Consultoria do parque 2/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 2/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 2 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 2/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 2/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 2/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 2/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -45,17 +45,17 @@ UID:extra-3@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270310T090000
 DTEND:20270310T093000
-SUMMARY:💳 Consultoria do parque 3/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 3/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 3 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 3/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 3/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 3/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 3/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -63,17 +63,17 @@ UID:extra-4@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270410T090000
 DTEND:20270410T093000
-SUMMARY:💳 Consultoria do parque 4/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 4/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 4 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 4/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 4/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 4/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 4/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -81,17 +81,17 @@ UID:extra-5@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270510T090000
 DTEND:20270510T093000
-SUMMARY:💳 Consultoria do parque 5/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 5/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 5 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 5/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 5/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 5/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 5/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -99,17 +99,17 @@ UID:extra-6@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270610T090000
 DTEND:20270610T093000
-SUMMARY:💳 Consultoria do parque 6/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 6/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 6 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 6/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 6/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 6/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 6/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -117,17 +117,17 @@ UID:extra-7@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270710T090000
 DTEND:20270710T093000
-SUMMARY:💳 Consultoria do parque 7/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 7/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 7 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 7/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 7/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 7/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 7/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -135,17 +135,17 @@ UID:extra-8@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270810T090000
 DTEND:20270810T093000
-SUMMARY:💳 Consultoria do parque 8/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 8/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 8 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 8/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 8/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 8/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 8/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -153,17 +153,17 @@ UID:extra-9@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20270910T090000
 DTEND:20270910T093000
-SUMMARY:💳 Consultoria do parque 9/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 9/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 9 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 9/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 9/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 9/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 9/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -171,17 +171,17 @@ UID:extra-10@parcelas-disney
 DTSTAMP:20261128T120000Z
 DTSTART:20271010T090000
 DTEND:20271010T093000
-SUMMARY:💳 Consultoria do parque 10/10 · R$ 56,42
+SUMMARY:💳 Transferência do carro 10/10 · R$ 56,42
 DESCRIPTION:Vencimento do cartão (Renan). Parcela 10 de 10: R$ 56,42. Se cair em fim de semana ou feriado\, o banco joga pro próximo dia útil.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P3D
-DESCRIPTION:Faltam 3 dias: 💳 Consultoria do parque 10/10 · R$ 56,42
+DESCRIPTION:Faltam 3 dias: 💳 Transferência do carro 10/10 · R$ 56,42
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
-DESCRIPTION:Vence hoje: 💳 Consultoria do parque 10/10 · R$ 56,42
+DESCRIPTION:Vence hoje: 💳 Transferência do carro 10/10 · R$ 56,42
 END:VALARM
 END:VEVENT
 END:VCALENDAR
