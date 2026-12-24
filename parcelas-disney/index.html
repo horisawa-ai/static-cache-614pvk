@@ -7,6 +7,7 @@
 </head>
 <body>
 <title>Parcelas da Viagem</title>
+<meta name="claude:search" content="App de bolso pra acompanhar as parcelas de cartão de uma viagem em casal, mês a mês. Mostra um cartão com água que sobe conforme as parcelas são pagas, a lista das parcelas do mês pra marcar como pagas, o total, o resumo da viagem e lembretes de vencimento. Visual noturno com castelo e fogos.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,6 +163,33 @@ button { font: inherit; color: inherit; }
 .payall.done { background: linear-gradient(150deg, rgba(146,239,194,.28), rgba(146,239,194,.08)); border-color: rgba(146,239,194,.55); }
 .payall.done .ico { background: var(--ok); color: #06301c; }
 .pay-row { display: grid; gap: .35rem; }
+/* Cartão único do mês + lista de parcelas */
+.mcard { position: relative; margin: 0 auto; will-change: transform; }
+.mc-total { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 9.5vw, 2.8rem); line-height: 1; letter-spacing: -.02em; margin-top: .55rem; }
+.mc-split { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .5rem; font-size: .8rem; }
+.mc-split > span { padding: .22rem .6rem; border-radius: 999px; background: rgba(5,10,30,.55); border: 1px solid rgba(255,255,255,.22); text-shadow: none; }
+.mc-split b { font-weight: 800; }
+.plist { border-radius: 22px; padding: .9rem 1rem; display: grid; gap: .6rem; }
+.pl-h { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
+.pl-h h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+.pl-h span { font-size: .78rem; color: var(--fg-2); }
+.prows { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.prow { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; text-align: left; padding: .6rem .7rem; border-radius: 14px; cursor: pointer; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+.prow:hover { background: rgba(255,255,255,.11); }
+.prow .k { width: 1.45rem; height: 1.45rem; border-radius: 50%; border: 2px solid rgba(255,255,255,.45); display: grid; place-items: center; font-size: .75rem; font-weight: 900; color: transparent; }
+.prow[aria-pressed="true"] { background: rgba(146,239,194,.14); border-color: rgba(146,239,194,.45); }
+.prow[aria-pressed="true"] .k { background: var(--ok); border-color: var(--ok); color: #06301c; }
+.prow[aria-pressed="true"] .pn { text-decoration: line-through; text-decoration-color: rgba(255,255,255,.4); color: var(--fg-2); }
+.prow .pt { display: grid; gap: .1rem; min-width: 0; }
+.prow .pn { font-weight: 700; font-size: .92rem; }
+.prow .pn .dot { margin-right: .4rem; }
+.prow .ps { font-size: .74rem; color: var(--fg-3); }
+.prow .ps .soon { color: var(--gold); font-weight: 700; }
+.prow .pv { font-weight: 800; font-size: .95rem; }
+.pl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; padding-top: .55rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .8rem; color: var(--fg-2); }
+.pl-foot b { color: var(--fg); font-weight: 800; }
+.pl-foot #m-paid, .pl-foot b.okc { color: var(--ok); }
+.pl-foot b.bad { color: var(--bad); }
 .undo { justify-self: center; border: 0; background: none; color: var(--fg-3); font-size: .76rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: .2rem .5rem; }
 .hint { font-size: .72rem; color: var(--fg-3); text-align: center; }
 
@@ -236,18 +264,23 @@ button { font: inherit; color: inherit; }
   <nav class="months" id="months" aria-label="Meses"></nav>
 
   <div class="view" id="v-mes">
-    <section class="sum glass" aria-live="polite">
-      <div class="sum-h"><h2 id="m-name">Dezembro de 2026</h2><span id="m-count">0 de 3 pagas</span></div>
-      <div class="sum-row">
-        <div><div class="lbl">Soma das parcelas</div><div class="big num" id="m-total">R$ 2.312,76</div></div>
-        <div class="sobra"><div class="lbl" id="m-left-l">Sobra dos R$ 2.600</div><div class="v ok num" id="m-left">R$ 287,24</div></div>
+    <div class="mcard" id="mcard" aria-live="polite">
+      <div class="face front" id="mfront">
+        <div class="cui">
+          <div class="c-top"><span class="c-mark"><span class="star">✦</span>Renan &amp; Suelen</span></div>
+          <div class="c-mid"><span class="c-chip"></span><span class="c-no num" id="mc-month">JANEIRO 2027</span></div>
+          <div class="mc-total num" id="mc-total">R$ 2.369,18</div>
+          <div class="mc-split num"><span><span class="dot renan"></span>Renan <b id="mc-r">R$ 920,22</b></span><span><span class="dot suelen"></span>Suelen <b id="mc-s">R$ 1.448,96</b></span></div>
+          <span class="c-paid" id="mc-paid" hidden>✓ MÊS PAGO</span>
+        </div>
       </div>
-      <div class="meter" id="meter" role="img" aria-label="Parcelas do mês dentro dos R$ 2.600"></div>
-      <div class="who-row num"><span><span class="dot renan"></span>Renan <b id="w-renan">R$ 863,80</b></span><span><span class="dot suelen"></span>Suelen <b id="w-suelen">R$ 1.448,96</b></span></div>
-      <div class="paid-row num"><span>Já pago <b id="m-paid">R$ 0,00</b></span><span>Falta pagar <b id="m-open">R$ 2.312,76</b></span></div>
-    </section>
+    </div>
 
-    <div class="stack" id="stack" role="radiogroup" aria-label="Cartões do mês"></div>
+    <section class="plist glass">
+      <div class="pl-h"><h2 id="m-name">Parcelas de janeiro</h2><span id="m-count">0 de 4 pagas</span></div>
+      <ul class="prows" id="plist"></ul>
+      <div class="pl-foot num"><span>Já pago <b id="m-paid">R$ 0,00</b></span><span>Falta <b id="m-open">R$ 2.369,18</b></span><span><span id="m-left-l">Sobra dos R$ 2.600</span> <b id="m-left" class="okc">R$ 230,82</b></span></div>
+    </section>
 
     <div class="pay-row">
       <button class="payall glass" id="payall" type="button">
@@ -257,7 +290,7 @@ button { font: inherit; color: inherit; }
       </button>
       <button class="undo" id="undo" type="button" hidden>Desfazer pagamentos do mês</button>
     </div>
-    <div class="hint">Toque no cartão pra virar e marcar parcela por parcela.</div>
+    <div class="hint">Toque numa parcela pra marcar como paga.</div>
   </div>
 
   <div class="view" id="v-resumo" hidden>
@@ -299,6 +332,7 @@ button { font: inherit; color: inherit; }
 (function () {
   const BUDGET = 2600;
   const START = { y: 2026, m: 11 }; // dezembro/2026 (mês 0-based)
+  const FIRST_K = 2027 * 12 + 0;      // a lista começa em janeiro/2027
   const PEOPLE = { renan: 'Renan', suelen: 'Suelen' };
   // Cor do cartão (a = topo, b = fundo) e um toque de cor na água (w)
   const PURCHASES = [
@@ -337,12 +371,16 @@ button { font: inherit; color: inherit; }
   }
   months.sort((a, b) => a.k - b.k);
   months.forEach(mo => mo.items.sort((a, b) => a.date - b.date));
+  // Dezembro/2026 já foi pago: some da lista e conta como pago
+  while (months.length && months[0].k < FIRST_K) months.shift();
   const sum = (items, who) => items.filter(it => !who || it.p.who === who).reduce((s, it) => s + it.p.value, 0);
 
   // Estado "pago"
   const LS = 'parcelas-disney-pagas';
   let paid = {};
   try { paid = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) {}
+  function ensurePast() { for (const it of inst) if (it.y * 12 + it.m < FIRST_K) paid[it.key] = true; }
+  ensurePast();
   let docRef = null, quietUntil = 0;
   function save() {
     quietUntil = Date.now() + 2500;
@@ -351,7 +389,7 @@ button { font: inherit; color: inherit; }
   }
   const paidCount = p => inst.filter(it => it.p === p && paid[it.key]).length;
 
-  // Abre direto no mês do calendário (antes de dezembro/2026 abre em dezembro; depois de setembro/2027, em setembro)
+  // Abre direto no mês do calendário (antes de janeiro/2027 abre em janeiro; depois do último mês, no último)
   function monthForToday() {
     const k = today.getFullYear() * 12 + today.getMonth();
     if (k <= months[0].k) return 0;
@@ -364,7 +402,7 @@ button { font: inherit; color: inherit; }
   try { saved = JSON.parse(sessionStorage.getItem(UI) || 'null'); } catch (e) {}
   const fresh = !!(saved && Date.now() - saved.t < 30 * 60 * 1000);
   let sel = fresh && months[saved.sel] ? saved.sel : monthForToday();
-  function saveUI() { try { sessionStorage.setItem(UI, JSON.stringify({ sel, flip: flippedId, t: Date.now() })); } catch (e) {} }
+  function saveUI() { try { sessionStorage.setItem(UI, JSON.stringify({ sel, t: Date.now() })); } catch (e) {} }
   let order = [];
   let flippedId = null;
 
@@ -382,7 +420,7 @@ button { font: inherit; color: inherit; }
     }
   }
   function celebrate(count) {
-    const r = $('stack').getBoundingClientRect();
+    const r = $('mcard').getBoundingClientRect();
     for (let i = 0; i < (count || 1); i++) setTimeout(() => burst(r.left + r.width * (.2 + Math.random() * .6), r.top + 20 + Math.random() * 60), i * 180);
   }
   function stepFx(dt) {
@@ -570,105 +608,17 @@ void main(){
     }
   }
 
-  /* ---------------- Cartões ---------------- */
-  const stack = $('stack');
+  /* ---------------- Cartão único do mês ---------------- */
   const CL = '<svg class="c-cl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7.5 8.5a5 5 0 0 1 0 7M11 6a8.5 8.5 0 0 1 0 12M14.5 3.5a12 12 0 0 1 0 17"/></svg>';
-  const cards = {};
-  for (const p of PURCHASES) {
-    const slot = el('div', 'slot'); slot.setAttribute('role', 'radio'); slot.tabIndex = -1;
-    const c3d = el('div', 'c3d');
-    const front = el('div', 'face front');
-    front.innerHTML = '<canvas aria-hidden="true"></canvas><span class="float f-orca">' + ORCA + '</span><span class="float f-seal">' + SEAL + '</span><span class="float f-castle">' + CASTLE + '</span><span class="float f-boat">' + BOAT + '</span>' +
-      '<div class="cui"><div class="c-top"><span class="c-mark"><span class="star">✦</span><span class="c-who"></span></span>' + CL + '</div><div class="c-mid"><span class="c-chip"></span><span class="c-no num"></span><div class="c-val num"><b></b><small></small></div></div><div class="c-bot"><div><div class="c-name"></div><div class="c-sub num"></div></div></div><span class="c-paid" hidden>✓ PAGA</span></div>';
-    front.querySelector('.c-who').textContent = PEOPLE[p.who];
-    front.querySelector('.c-name').textContent = p.name;
-    const back = el('div', 'face back');
-    back.style.background = 'linear-gradient(160deg, rgb(' + p.a.map(v => Math.round(v * 255 * .8)) + '), rgb(' + p.b.map(v => Math.round(v * 255)) + '))';
-    back.innerHTML = '<div class="b-h"><div><b></b><small class="num"></small></div><span class="turn">↺ VIRAR</span></div><div class="b-grid"></div>';
-    back.querySelector('.b-h b').textContent = p.name;
-    const flipw = el('div', 'flipw');
-    back.hidden = true;
-    c3d.append(front); flipw.append(c3d, back); slot.append(flipw); stack.append(slot);
-    const slab = new Slab(front, c3d, p);
-    cards[p.id] = { p, slot, flipw, c3d, front, back, slab };
-    const act = () => {
-      if (order[0] !== p.id) { setFlip(null); order = [p.id, ...order.filter(x => x !== p.id)]; layoutStack(); setTimeout(() => slab.splash(), 220); }
-      else setFlip(flippedId === p.id ? null : p.id);
-    };
-    slot.addEventListener('click', act);
-    slot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { if (e.target === slot) { e.preventDefault(); act(); } } });
-  }
-  // Virar o cartão: animação 2D (encolhe e abre) e o verso é uma camada plana, sem 3D, pra o toque funcionar no iPhone
-  function setFlip(id) {
-    const prev = flippedId; flippedId = id; saveUI();
-    for (const k in cards) {
-      const c = cards[k], on = k === id, was = k === prev;
-      c.slab.frozen = on;
-      c.c3d.dataset.flipped = on ? 'true' : 'false';
-      c.back.querySelectorAll('button').forEach(b => { b.tabIndex = on ? 0 : -1; });
-      if (on !== was) showFace(c, on);
-      else if (!on) { c.back.hidden = true; c.c3d.style.visibility = ''; }
-    }
-  }
-  function showFace(c, back) {
-    const swap = () => { c.back.hidden = !back; c.c3d.style.visibility = back ? 'hidden' : ''; };
-    if (reduce || !c.flipw.animate) { swap(); return; }
-    const a = c.flipw.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 140, easing: 'ease-in' });
-    a.onfinish = () => { swap(); c.flipw.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 200, easing: 'ease-out' }); };
-  }
-  const curItem = p => months[sel].items.find(it => it.p === p);
-
-  function fillBack(c) {
-    const np = paidCount(c.p);
-    c.back.querySelector('.b-h small').textContent = np + '/' + c.p.n + ' pagas · pago ' + brl(np * c.p.value) + ' · falta ' + brl(Math.max(0, c.p.total - np * c.p.value));
-    const g = c.back.querySelector('.b-grid'); g.textContent = '';
-    g.style.gridTemplateRows = 'repeat(' + Math.ceil(c.p.n / 2) + ', 1fr)';
-    const cur = curItem(c.p);
-    for (const it of inst.filter(x => x.p === c.p)) {
-      const b = el('button', 'ich' + (cur && cur.key === it.key ? ' cur' : '')); b.type = 'button';
-      b.tabIndex = flippedId === c.p.id ? 0 : -1;
-      b.setAttribute('aria-pressed', paid[it.key] ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Parcela ' + it.i + ' de ' + c.p.n + ', ' + mLong(it.y, it.m) + (paid[it.key] ? ', paga' : ', marcar como paga'));
-      const t = el('span', 'num', pad(it.i) + ' '); t.append(el('small', '', mShort(it.y, it.m)));
-      b.append(t, el('span', 'k', '✓'));
-      b.addEventListener('click', e => { e.stopPropagation(); toggle(it.key); });
-      g.append(b);
-    }
-  }
-
-  function layoutStack() {
-    const vis = order.filter(id => curItem(cards[id].p));
-    const W = Math.min(stack.clientWidth || 340, 380), H = Math.round(W / 1.586), P = Math.round(H * (vis.length > 3 ? .15 : .19)), R = Math.round(W * .055);
-    stack.style.height = (H + P * Math.max(0, vis.length - 1) + 4) + 'px';
-    for (const id in cards) {
-      const c = cards[id], it = curItem(c.p), i = vis.indexOf(id);
-      c.slot.hidden = !it;
-      if (!it) continue;
-      c.c3d.style.width = W + 'px'; c.c3d.style.height = H + 'px';
-      c.front.style.borderRadius = c.back.style.borderRadius = R + 'px';
-      if (c.slab.W !== W) c.slab.resize(W, H, R);
-      c.slot.style.zIndex = i === 0 ? vis.length + 1 : i;
-      c.slot.style.transform = 'translateY(' + (i === 0 ? P * (vis.length - 1) : (i - 1) * P) + 'px)';
-      c.slot.dataset.front = i === 0 ? 'true' : 'false';
-      c.slot.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
-      c.slot.tabIndex = i === 0 ? 0 : -1;
-      const pc = paidCount(c.p);
-      c.slot.setAttribute('aria-label', c.p.name + ' de ' + PEOPLE[c.p.who] + ', parcela ' + it.i + ' de ' + c.p.n + ', ' + brl(c.p.value) + (paid[it.key] ? ', paga' : '') + (i === 0 ? '. Toque pra virar o cartão' : ''));
-      c.front.querySelector('.c-no').textContent = pad(it.i) + ' / ' + pad(c.p.n);
-      const sub = c.front.querySelector('.c-sub'), dd = Math.round((it.date - today) / 86400000);
-      sub.textContent = '';
-      sub.append('Vence ', el('b', '', pad(it.date.getDate()) + '/' + pad(it.date.getMonth() + 1)), ' · ' + Math.round(pc / c.p.n * 100) + '% pago');
-      sub.classList.toggle('soon', !paid[it.key] && dd >= 0 && dd <= 7);
-      c.front.querySelector('.c-val b').textContent = brl(c.p.value);
-      c.front.querySelector('.c-val small').textContent = 'parcela ' + it.i + '/' + c.p.n;
-      c.front.querySelector('.c-paid').hidden = !paid[it.key];
-      fillBack(c);
-    }
-  }
-
-  function resetOrder() {
-    const items = months[sel].items.slice().sort((a, b) => (!!paid[a.key] - !!paid[b.key]) || (a.date - b.date));
-    order = items.map(it => it.p.id).concat(PURCHASES.map(p => p.id).filter(id => !items.some(it => it.p.id === id)));
+  const THEME = { a: [0.11, 0.16, 0.32], b: [0.02, 0.04, 0.12], w: [0.95, 0.8, 0.5] };
+  const mcard = $('mcard'), mfront = $('mfront');
+  mfront.insertAdjacentHTML('afterbegin', '<canvas aria-hidden="true"></canvas><span class="float f-orca">' + ORCA + '</span><span class="float f-seal">' + SEAL + '</span><span class="float f-castle">' + CASTLE + '</span><span class="float f-boat">' + BOAT + '</span>');
+  mfront.querySelector('.c-top').insertAdjacentHTML('beforeend', CL);
+  const slab = new Slab(mfront, mcard, THEME);
+  function layoutCard() {
+    const W = Math.min(mcard.parentElement.clientWidth || 340, 380), H = Math.round(W / 1.586), R = Math.round(W * .055);
+    mcard.style.width = W + 'px'; mcard.style.height = H + 'px'; mfront.style.borderRadius = R + 'px';
+    if (slab.W !== W) slab.resize(W, H, R);
   }
 
   function toggle(key) {
@@ -724,31 +674,42 @@ void main(){
       if (idx === sel) b.setAttribute('aria-current', 'true');
       const all = mo.items.every(it => paid[it.key]);
       b.append(el('span', 'a', mShort(mo.y, mo.m)), el('span', 'b' + (all ? ' done' : ''), all ? '✓ pago' : String(mo.y)));
-      b.addEventListener('click', () => { if (sel !== idx) { sel = idx; setFlip(null); resetOrder(); showTab('mes'); renderAll(false); } else showTab('mes'); });
+      b.addEventListener('click', () => { if (sel !== idx) { sel = idx; showTab('mes'); renderAll(false); } else showTab('mes'); });
       nav.append(b);
     });
     const on = nav.children[sel];
     if (on) nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.clientWidth / 2, behavior: 'smooth' });
   }
 
-  function renderSum() {
-    const mo = months[sel];
-    const total = sum(mo.items), r = sum(mo.items, 'renan'), s = sum(mo.items, 'suelen'), left = BUDGET - total;
-    $('m-name').textContent = mLong(mo.y, mo.m);
-    $('m-count').textContent = mo.items.filter(it => paid[it.key]).length + ' de ' + mo.items.length + ' pagas';
-    $('m-total').textContent = brl(total);
-    $('m-left-l').textContent = left < 0 ? 'Falta pra fechar' : 'Sobra dos R$ 2.600';
-    const lv = $('m-left'); lv.textContent = brl(Math.abs(left)); lv.className = 'v num ' + (left < 0 ? 'bad' : 'ok');
-    const meter = $('meter'); meter.textContent = '';
-    const c = Math.max(BUDGET, total);
-    const a = el('i', 'renan'); a.style.width = r / c * 100 + '%';
-    const b = el('i', 'suelen'); b.style.width = s / c * 100 + '%';
-    meter.append(a, b);
-    $('w-renan').textContent = brl(r);
-    $('w-suelen').textContent = brl(s);
-    const ps = sum(mo.items.filter(it => paid[it.key]));
+  function renderMonthView() {
+    const mo = months[sel], items = mo.items;
+    const total = sum(items), r = sum(items, 'renan'), sv = sum(items, 'suelen'), left = BUDGET - total;
+    const done = items.filter(it => paid[it.key]), ps = sum(done);
+    $('mc-month').textContent = mName(mo.y, mo.m).toUpperCase() + ' ' + mo.y;
+    $('mc-total').textContent = brl(total);
+    $('mc-r').textContent = brl(r);
+    $('mc-s').textContent = brl(sv);
+    $('mc-paid').hidden = done.length !== items.length;
+    $('m-name').textContent = 'Parcelas de ' + mName(mo.y, mo.m);
+    $('m-count').textContent = done.length + ' de ' + items.length + ' pagas';
     $('m-paid').textContent = brl(ps);
     $('m-open').textContent = brl(total - ps);
+    $('m-left-l').textContent = left < 0 ? 'Falta pra fechar' : 'Sobra dos R$ 2.600';
+    const lv = $('m-left'); lv.textContent = brl(Math.abs(left)); lv.className = 'num ' + (left < 0 ? 'bad' : 'okc');
+    const ul = $('plist'); ul.textContent = '';
+    for (const it of items) {
+      const isP = !!paid[it.key], dd = Math.round((it.date - today) / 86400000);
+      const li = el('li'), b = el('button', 'prow'); b.type = 'button';
+      b.setAttribute('aria-pressed', isP ? 'true' : 'false');
+      b.setAttribute('aria-label', it.p.name + ' de ' + PEOPLE[it.p.who] + ', ' + brl(it.p.value) + (isP ? ', paga' : ', marcar como paga'));
+      const mid = el('span', 'pt'), pn = el('span', 'pn'), sub = el('span', 'ps num');
+      pn.append(el('span', 'dot ' + it.p.who), it.p.name);
+      sub.append(PEOPLE[it.p.who] + ' · ', el('span', !isP && dd >= 0 && dd <= 7 ? 'soon' : '', 'vence ' + pad(it.date.getDate()) + '/' + pad(it.date.getMonth() + 1)), ' · ' + it.i + '/' + it.p.n);
+      mid.append(pn, sub);
+      b.append(el('span', 'k', '✓'), mid, el('span', 'pv num', brl(it.p.value)));
+      b.addEventListener('click', () => toggle(it.key));
+      li.append(b); ul.append(li);
+    }
   }
 
   function renderResumo() {
@@ -775,19 +736,19 @@ void main(){
       const np = mo.items.filter(it => paid[it.key]).length, all = np === mo.items.length;
       const st = el('div', 't'); st.append(el('small', all ? '' : 'open', all ? '✓ pago' : np ? np + '/' + mo.items.length + ' pagas' : 'em aberto'));
       btn.append(el('div', 'm', cap(mName(mo.y, mo.m)) + ' ' + String(mo.y).slice(2)), el('div', 't num', brl(sum(mo.items))), st);
-      btn.addEventListener('click', () => { sel = idx; setFlip(null); resetOrder(); showTab('mes'); renderAll(false); });
+      btn.addEventListener('click', () => { sel = idx; showTab('mes'); renderAll(false); });
       li.append(btn); ul.append(li);
     });
   }
 
-  function renderLevels(quiet) { for (const id in cards) cards[id].slab.setLevel(paidCount(cards[id].p) / cards[id].p.n, quiet); }
-  function renderAll(quiet) { renderMonths(); renderSum(); layoutStack(); renderPayAll(); renderResumo(); renderLevels(quiet); saveUI(); }
+  function renderLevels(quiet) { const items = months[sel].items, t = sum(items); slab.setLevel(t ? sum(items.filter(it => paid[it.key])) / t : 0, quiet); }
+  function renderAll(quiet) { renderMonths(); renderMonthView(); layoutCard(); renderPayAll(); renderResumo(); renderLevels(quiet); saveUI(); }
 
   /* ---------------- Abas ---------------- */
   const TABS = { mes: ['t-mes', 'v-mes'], resumo: ['t-resumo', 'v-resumo'], lem: ['t-lem', 'v-lem'] };
   function showTab(t) {
     for (const k in TABS) { $(TABS[k][1]).hidden = k !== t; $(TABS[k][0]).setAttribute('aria-selected', k === t ? 'true' : 'false'); }
-    if (t === 'mes') layoutStack();
+    if (t === 'mes') layoutCard();
   }
   for (const k in TABS) $(TABS[k][0]).addEventListener('click', () => showTab(k));
 
@@ -808,19 +769,13 @@ void main(){
   }
 
   /* ---------------- Início ---------------- */
-  resetOrder();
-  setFlip(null);
   renderAll(true);
-  if (fresh && saved.flip && cards[saved.flip] && curItem(cards[saved.flip].p)) {
-    order = [saved.flip, ...order.filter(x => x !== saved.flip)];
-    layoutStack(); setFlip(saved.flip);
-  }
-  window.addEventListener('resize', () => { layoutStack(); sizeFx(); });
+  window.addEventListener('resize', () => { layoutCard(); sizeFx(); });
 
   let last = performance.now();
   (function tick(now) {
     const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
-    if (!$('v-mes').hidden) for (const id in cards) { const c = cards[id]; if (!c.slot.hidden) { c.slab.step(dt); c.slab.draw(); } }
+    if (!$('v-mes').hidden) { slab.step(dt); slab.draw(); }
     stepFx(dt);
     requestAnimationFrame(tick);
   })(last);
@@ -837,7 +792,7 @@ void main(){
           // cópia editável: o que vem do banco é congelado (era isso que travava as marcações)
           const next = Object.assign({}, (d && d.paid) || {});
           if (Date.now() < quietUntil && JSON.stringify(next) !== JSON.stringify(paid)) return;
-          paid = next;
+          paid = next; ensurePast();
           try { localStorage.setItem(LS, JSON.stringify(paid)); } catch (e) {}
           renderAll(false);
         }
@@ -846,5 +801,6 @@ void main(){
   }
 })();
 </script>
+
 </body>
 </html>
