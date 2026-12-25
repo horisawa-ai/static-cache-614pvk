@@ -68,7 +68,7 @@ main{display:block;padding:env(safe-area-inset-top) 0 calc(104px + env(safe-area
 /* ---------- inicio */
 .ini{position:relative;padding:0 20px;overflow-x:clip}
 .ini>.marca{position:relative;z-index:2;margin-top:6px}
-.figura{position:absolute;z-index:0;left:50%;top:50px;width:474px;height:440px;margin-left:-237px;overflow:hidden;-webkit-mask:linear-gradient(#000 66%,transparent 98%);mask:linear-gradient(#000 66%,transparent 98%)}
+.figura{position:absolute;z-index:0;left:50%;top:50px;width:474px;height:440px;margin-left:-237px;overflow:hidden;-webkit-mask:linear-gradient(#000 58%,transparent 86%);mask:linear-gradient(#000 58%,transparent 86%)}
 .figura img{width:474px;height:711px;max-width:none}
 .figura .lupa{display:none}
 .rotulo{display:none}
@@ -120,7 +120,7 @@ main{display:block;padding:env(safe-area-inset-top) 0 calc(104px + env(safe-area
 .filtro:focus-within{box-shadow:0 0 0 2px var(--c)}
 .filtro input::placeholder{color:var(--tinta2);opacity:1}
 input::-webkit-search-cancel-button{display:none}
-.miolo>.filtro{margin:-26px 20px 0}
+.miolo>.filtro{margin:-26px 20px 0;box-shadow:0 1px 2px rgba(42,26,31,.05),0 6px 14px -8px rgba(42,26,31,.18)}
 .seletor{position:sticky;z-index:5;top:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:16px 20px 10px;background:var(--porcelana)}
 .seletor button{height:46px;border-radius:23px;background:var(--branco);color:var(--tinta2);font-weight:600;font-size:15px;transition:background-color .18s,color .18s,scale .14s}
 .seletor button:active{scale:.96}
@@ -146,6 +146,7 @@ input::-webkit-search-cancel-button{display:none}
 .bloco:not(.grande)>.dobra>div::after{content:"";display:block;height:12px}
 .dobra h4{font:600 14.5px/1.3 var(--texto);color:var(--tinta2);padding:12px 2px 6px}
 .dobra li .lin{border-radius:12px;padding:10px 14px;background:var(--t);margin-bottom:2px;min-height:52px}
+@media (max-width:959px){.dobra .soltos li .lin{border-bottom:0}}
 .dobra li:first-child .lin{border-top-left-radius:20px;border-top-right-radius:20px}.dobra li:last-child .lin{border-bottom-left-radius:20px;border-bottom-right-radius:20px}
 .lin{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:8px 0;font-size:17px;line-height:22px;width:100%;text-align:left}
 .lin small{display:none}
@@ -177,7 +178,7 @@ input::-webkit-search-cancel-button{display:none}
 .parte>p{padding-bottom:14px}
 .parte b{font-weight:600}
 .pt li,.nu li{position:relative;padding:0 0 10px 24px}
-.pt li::before{content:"";position:absolute;left:4px;top:.74em;width:7px;height:2px;border-radius:1px;background:var(--c)}
+.pt li::before{content:"";position:absolute;left:5px;top:.64em;width:6px;height:6px;border-radius:3px;background:var(--c)}
 .nu{counter-reset:n}.nu li{counter-increment:n;padding-left:32px}
 .nu li::before{content:counter(n);position:absolute;left:0;top:.18em;width:22px;height:22px;border-radius:11px;background:var(--t);color:var(--c);font:700 13px/22px var(--display);text-align:center}
 .pt,.nu{padding-bottom:8px}
@@ -327,7 +328,6 @@ input::-webkit-search-cancel-button{display:none}
 .tubo::after{content:"";position:absolute;z-index:2;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .nivel{position:absolute;inset:0;will-change:transform;background:var(--claro);border-radius:24px;opacity:.94;transition:opacity .2s}
 .puxa:active .nivel{opacity:1}
-.nivel::before{content:"";position:absolute;left:50%;top:12px;width:18px;height:4px;margin-left:-9px;border-radius:2px;background:rgba(16,33,31,.3)}
 .puxa:focus-visible:not(.mao) .tubo{outline:2px solid #fff;outline-offset:4px}
 .com-ficha .puxa,.com-ficha .blista{opacity:0;visibility:hidden}
 .blista{position:absolute;z-index:3;left:16px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 76px);display:flex;align-items:center;gap:5px;height:44px;padding:0 12px 0 9px;border-radius:22px;background:rgba(255,255,255,.1);font-weight:600;font-size:15px;transition:opacity .16s,visibility .16s}
@@ -544,3 +544,5 @@ input::-webkit-search-cancel-button{display:none}
 .revisar .lin small{white-space:normal;overflow:visible;text-overflow:clip}
 .camadas{opacity:0}.camadas.veio{opacity:1;transition:opacity .22s}
 .com-ficha .camadas.veio{opacity:.3}
+@media (max-width:340px){#onde{font-size:14.5px;padding-left:0;padding-right:0;gap:4px;letter-spacing:-.01em}}
+.cam img:not([src]){visibility:hidden}

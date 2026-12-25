@@ -99,3 +99,8 @@ body:not(.palco)::after{content:"";position:fixed;z-index:20;left:0;right:0;bott
 @media (max-width:350px){.capa h1{font-size:30px;line-height:36px;letter-spacing:-.03em}}
 .figura{-webkit-mask:linear-gradient(transparent,#000 3%,#000 66%,transparent 98%);mask:linear-gradient(transparent,#000 3%,#000 66%,transparent 98%)}
 @media (min-width:960px){.figura{-webkit-mask:linear-gradient(transparent 10px,#000 30px,#000 78%,transparent);mask:linear-gradient(transparent 10px,#000 30px,#000 78%,transparent)}}
+/* troca de camada: faixa larga e macia, sem linha de corte */
+.cam.cima,.cam.baixo{bottom:auto;height:1356px}
+.cam.cima{z-index:2;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.1) 84px,rgba(0,0,0,.5) 210px,rgba(0,0,0,.9) 336px,#000 420px);mask:linear-gradient(transparent,rgba(0,0,0,.1) 84px,rgba(0,0,0,.5) 210px,rgba(0,0,0,.9) 336px,#000 420px)}
+.cam.baixo{z-index:1;-webkit-mask:linear-gradient(#000 936px,rgba(0,0,0,.9) 1020px,rgba(0,0,0,.5) 1146px,rgba(0,0,0,.1) 1272px,transparent);mask:linear-gradient(#000 936px,rgba(0,0,0,.9) 1020px,rgba(0,0,0,.5) 1146px,rgba(0,0,0,.1) 1272px,transparent)}
+.camadas>.sai{position:absolute;inset:0;z-index:3;width:512px;height:768px;max-width:none;pointer-events:none}
